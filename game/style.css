@@ -1,0 +1,59 @@
+/* Ember Coast Kart GP — page shell. The game itself is one 1280x800 canvas. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #14102a radial-gradient(1200px 700px at 50% 18%, #3a2a63 0%, #14102a 62%);
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+}
+
+#stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+}
+
+#game {
+  width: min(1280px, 100%);
+  aspect-ratio: 1280 / 800;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(255, 210, 63, 0.35);
+  background: #1a1430;
+  touch-action: none;
+}
+
+/* Screenshot scenes (?shot=...) fill the viewport exactly, canvas only. */
+body.shot #stage {
+  padding: 0;
+  gap: 0;
+  min-height: 0;
+}
+
+body.shot #game {
+  width: 1280px;
+  height: 800px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.shot #fallback {
+  display: none;
+}
+
+#fallback {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 14px;
+  text-align: center;
+}
